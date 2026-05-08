@@ -1,0 +1,19 @@
+<ion-content class="ion-padding">
+
+  <!-- VIDEO (CÁMARA EN VIVO) -->
+  <video #video autoplay style="width:100%; border-radius:10px;"></video>
+
+  <ion-button expand="block" (click)="openCamera()">
+    🎥 Abrir cámara
+  </ion-button>
+
+  <ion-button expand="block" color="success" (click)="capture()">
+    📸 Tomar foto
+  </ion-button>
+
+  <!-- FOTO TOMADA -->
+  <img *ngIf="photo"
+       [src]="photo"
+       style="width:100%; margin-top:10px; border-radius:10px;" />
+
+</ion-content>

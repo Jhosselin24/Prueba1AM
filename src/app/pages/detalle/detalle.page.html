@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Detalle Libro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- LOADING -->
+  <ion-spinner *ngIf="loading"></ion-spinner>
+
+  <!-- ERROR -->
+  <p style="color:red" *ngIf="error">{{ error }}</p>
+
+  <!-- CONTENIDO -->
+  <ion-card *ngIf="book">
+
+    <ion-card-content>
+
+      <h2>{{ book.title }}</h2>
+
+      <p *ngIf="book.description">
+        <b>Descripción:</b>
+        {{ book.description?.value || book.description }}
+      </p>
+
+      <p *ngIf="book.first_publish_date">
+        <b>Primera publicación:</b> {{ book.first_publish_date }}
+      </p>
+
+      <p *ngIf="book.subjects">
+        <b>Temas:</b> {{ book.subjects.join(', ') }}
+      </p>
+
+      <!-- PORTADA (Open Library Covers API) -->
+      <img
+        *ngIf="book.covers?.length"
+        [src]="'https://covers.openlibrary.org/b/id/' + book.covers[0] + '-L.jpg'"
+      />
+
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>

@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Catálogo de Libros</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- INPUT CORREGIDO -->
+  <ion-item>
+    <ion-input
+      placeholder="Buscar libros..."
+      [value]="search"
+      (ionInput)="onSearch($event)">
+    </ion-input>
+  </ion-item>
+
+  <ion-button expand="block" (click)="buscar()">
+    Buscar
+  </ion-button>
+
+  <!-- LOADING -->
+  <ion-spinner *ngIf="loading"></ion-spinner>
+
+  <!-- ERROR -->
+  <p *ngIf="error" style="color:red">
+    {{ error }}
+  </p>
+
+  <!-- SIN RESULTADOS -->
+  <p *ngIf="!loading && books.length === 0 && search">
+    No se encontraron libros
+  </p>
+
+  <!-- LISTA -->
+  <ion-card *ngFor="let b of books" (click)="verDetalle(b)">
+    <ion-card-content>
+
+      <h3>{{ b.title }}</h3>
+
+      <p *ngIf="b.author_name">
+        {{ b.author_name[0] }}
+      </p>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

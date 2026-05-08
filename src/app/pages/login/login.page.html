@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+    <ion-card-content>
+
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input [(ngModel)]="email"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Password</ion-label>
+        <ion-input type="password" [(ngModel)]="password"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="login()" [disabled]="loading">
+        <ion-spinner *ngIf="loading"></ion-spinner>
+        <span *ngIf="!loading">Iniciar sesión</span>
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" (click)="register()" [disabled]="loading">
+        Registrarse
+      </ion-button>
+
+      <ion-text color="danger">
+        <p>{{ mensaje }}</p>
+      </ion-text>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
